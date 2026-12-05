@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101b35">
+<title>NEET PREPARATION 2029</title>
+<style>
+:root{--navy:#101b35;--blue:#315efb;--ink:#17233b;--muted:#64718a;--bg:#f4f7fc;--line:#e5eaf3}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(135deg,#101b35,#203d79);color:white;padding:28px 18px 34px}
+.wrap{max-width:1050px;margin:auto}.top{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;background:#ffffff20;display:grid;place-items:center;font-size:24px}
+h1{font-size:clamp(22px,5vw,34px);margin:0}.tag{color:#d7e1ff;margin:8px 0 0;font-size:14px}
+nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}.navbtn{border:1px solid #ffffff55;background:#ffffff12;color:white;border-radius:999px;padding:9px 15px;font-weight:600}
+main{max-width:1050px;margin:22px auto;padding:0 16px}.welcome{background:white;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 8px 24px #15264b0a}
+.welcome h2{margin:0 0 7px;font-size:22px}.welcome p{margin:0;color:var(--muted);line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:18px 0}
+.card{background:white;border:1px solid var(--line);border-radius:16px;padding:18px}.card .emoji{font-size:26px}.card h3{margin:10px 0 5px}.card p{color:var(--muted);font-size:14px;line-height:1.45;margin:0}
+.section{background:white;border:1px solid var(--line);border-radius:18px;padding:18px;margin:16px 0}.section h2{margin:0 0 14px;font-size:20px}
+.filters{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px}
+input,select{width:100%;padding:12px;border:1px solid #d6deeb;border-radius:10px;background:white;font-size:15px;color:var(--ink)}
+.notice{margin-top:14px;padding:14px;border-radius:12px;background:#f0f5ff;color:#294477;font-size:14px;line-height:1.5}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:22px}
+@media(max-width:600px){.filters{grid-template-columns:1fr}.welcome{padding:17px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <div class="top"><div class="logo">🎓</div><div><h1>NEET PREPARATION 2029</h1><p class="tag">Your free study companion</p></div></div>
+ <nav><span class="navbtn">Home</span><span class="navbtn">Physics</span><span class="navbtn">Chemistry</span><span class="navbtn">Biology</span></nav>
+</div></header>
+<main>
+ <section class="welcome"><h2>Prepare smarter. Practice regularly.</h2><p>Find your study resources in one place. Search and filter the question-paper collection as PDF links are added.</p></section>
+ <div class="grid">
+  <article class="card"><div class="emoji">⚡</div><h3>Physics</h3><p>Mechanics, heat, electricity, optics and more.</p></article>
+  <article class="card"><div class="emoji">🧪</div><h3>Chemistry</h3><p>Physical, organic and inorganic chemistry.</p></article>
+  <article class="card"><div class="emoji">🧬</div><h3>Biology</h3><p>Botany, zoology and biology revision.</p></article>
+ </div>
+ <section class="section"><h2>Find previous-year papers</h2>
+  <div class="filters">
+   <input id="search" type="search" placeholder="Search a paper or topic…" aria-label="Search papers">
+   <select id="subject" aria-label="Choose subject"><option value="">All subjects</option><option>Physics</option><option>Chemistry</option><option>Biology</option></select>
+   <select id="year" aria-label="Choose year"><option value="">All years</option></select>
+  </div>
+  <div class="notice" id="status">The paper library is ready for your PDF links. No question-paper PDFs have been added yet. Add only PDFs you have permission to share.</div>
+ </section>
+ <section class="section"><h2>Study tip</h2><p style="color:#64718a;line-height:1.6;margin:0">Study one topic at a time, revise your notes, and practise questions regularly. Check answers and explanations against trusted study materials.</p></section>
+</main>
+<footer>© 2026 NEET PREPARATION 2029 · Free study resource</footer>
+<script>
+const year=document.getElementById('year');
+for(let y=2020;y>=2000;y--){const o=document.createElement('option');o.value=y;o.textContent=y;year.appendChild(o);}
+const controls=['search','subject','year'].map(id=>document.getElementById(id));
+controls.forEach(el=>el.addEventListener('input',()=>{
+ const s=controls[0].value.trim(),sub=controls[1].value,y=controls[2].value;
+ document.getElementById('status').textContent =
+ (s||sub||y) ? 'Filters selected: '+[s?'Search: '+s:'',sub?'Subject: '+sub:'',y?'Year: '+y:''].filter(Boolean).join(' · ')+'. Paper links will appear here when added.'
+ : 'The paper library is ready for your PDF links. No question-paper PDFs have been added yet. Add only PDFs you have permission to share.';
+}));
+</script>
+</body></html>
